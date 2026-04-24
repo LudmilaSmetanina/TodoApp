@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TodoApp.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20,0"
+            Spacing="20">
+            <Entry x:Name="TaskEntry"
+                   Placeholder="Введите задачу"/>
+            <Button Text="Добавить"
+                    Clicked="OnAddClicked"/>
+            <Button Text="Сохранить"
+                    Clicked="OnSaveClicked"/>
+            <CollectionView x:Name="TaskCollectionView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*, Auto, Auto"
+                              Padding="10">
+                            <CheckBox Grid.Column="0"
+                                        IsChecked="{Binding IsCompleted}"/>
+                            <Label Grid.Column="1"
+                                   Text="{Binding Title}"
+                                   IsVisible="{Binding IsCompleted, Converter={StaticResource InvertedBoolConverter}}"/>
+                            <Button Grid.Column="2"
+                                    Text="Удалить"
+                                    Clicked="OnDeleteClicked"
+                                    CommandParameter="{Binding .}"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
